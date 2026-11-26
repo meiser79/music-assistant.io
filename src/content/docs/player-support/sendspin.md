@@ -59,7 +59,7 @@ Sendspin does not stream over HTTP, so of the [settings shared by most protocols
 - <b>Security status.</b> The Sendspin settings of each device start with its security state: paired, connected through guest access, connected without encryption (see [Older Devices](#older-devices)), or pairing lost. A device that lost its pairing cannot play until you pair it again with <b>Reconfigure player</b> or remove the old pairing with <b>Unpair</b>. A device you unpaired, or that stopped allowing guest access, stays disconnected until you set the player up again
 - <b>Unpair.</b> Removes the pairing with this device. Both sides forget the stored credential
 - <b>Turn on audio input / Turn off audio input.</b> Shown for a device with an audio input that is connected through guest access. Starts or stops sending its audio to Music Assistant, see [Audio Inputs](#audio-inputs)
-- <b>Automatically play line-in on.</b> Chooses where the line-in plays automatically: This device, another player, or Off. Only shown for devices with a line-in
+- <b>Automatically play line-in on.</b> Chooses where the line-in plays automatically: This device, another player, or Off. Only shown for devices with a line-in, and only has an effect on a device that detects a signal on it, see [Playing Automatically When a Line-In Becomes Active](#playing-automatically-when-a-line-in-becomes-active)
 - <b>Name of the input.</b> The name of the audio input, such as Record player. It is Line-in until you change it. The source list of the player itself shows the name alone, while Browse and other players show it with the name of the player, such as Record player (Living Room). Only shown for a device that has an audio input and also plays; a device that only has an input is named by its player
 - <b>Static playback delay (ms).</b> Only shown for devices that support it. Shifts this player's audio to keep it in sync with the others, from 0 up to 5000 ms. Increase it if audio on this player is heard too late, for example to make up for delay added by an amplifier, active speakers or the device's own operating system. [Speaker Sync](#speaker-sync) can measure and set it for you
 - <b>[Playback quality](/settings/individual-player/#playback-quality).</b> Picks the codec out of the ones the player offers: **Lossless, uncompressed** sends PCM, **Lossless, compressed** FLAC and **High quality, compressed** Opus. A level the player does not offer is greyed out with the reason. It starts on the codec the player picks itself. A change applies to what is playing without a restart, once the audio already sent ahead to the player has played, which can take up to about 30 seconds. A format picked in the former <b>Preferred audio format</b> setting moves to the level of its codec
@@ -160,6 +160,10 @@ Each input can play on only one target at a time. Starting the same input on ano
 
 An input keeps the sample rate and bit depth of the line-in, for example 96 kHz, 24-bit from a hi-res turntable preamp. Each player then converts the audio to a format it can play, if needed. Music Assistant adjusts for small timing and network variations to keep playback stable.
 
+While an input plays, the player shows its name, or the title, artist, album and artwork the device reports for it. A device can report these when whatever feeds its input knows what is playing, such as a Bluetooth or cast receiver. Without them, the track details come from the audio itself where Music Assistant can recognise it.
+
+**Pause** on a playing input stops it on its player, and **Play** starts it there again. A line-in cannot be paused at its source, so you hear it live when it resumes, not from where it was paused.
+
 ### Playing Automatically When a Line-In Becomes Active
 
 Music Assistant can start playing the line-in of a device on a chosen player as soon as it becomes active. For example, lowering the needle onto a turntable can start playback in the room you selected.
@@ -167,6 +171,8 @@ Music Assistant can start playing the line-in of a device on a chosen player as 
 Choose the destination with the **Automatically play line-in on** setting of the device. You can select any available player, stereo pair or group, and the destination does not need to use Sendspin. A device that also plays defaults to **This device**, and a device that only has an input defaults to **Off**. Setting up the device asks for the destination too.
 
 Playback starts after a short delay, which prevents brief signal changes from triggering it by accident. It stops after the signal has been absent for one minute.
+
+This relies on the device detecting a signal on its input. A device that cannot detect one reports no signal, so its input never starts on its own, whichever destination is chosen. Start it by hand as described in [Playing an Input](#playing-an-input). On the [Local Audio app](/player-support/local-audio/), signal detection is turned on with its **Signal threshold** option.
 
 Restarting Music Assistant or reconnecting a device does not start an input that was already active. Automatic playback also does not move an input that is already playing somewhere else.
 
